@@ -36,7 +36,9 @@ select
   is_suspect,
   checked,
   harmful
-from read_json('data/changesets/*.jsonl', format = 'newline_delimited', union_by_name = true) c
+-- the empty union keeps the column when no record has editor:mode yet
+from (select * from read_json('data/changesets/*.jsonl', format = 'newline_delimited', union_by_name = true)
+      union all by name select null::varchar as mode where false) c
   left join read_json('data/countries.jsonl', format = 'newline_delimited') n using (id)
 -- the current UTC day is incomplete
 where cast(cast(date as timestamp) as date) < current_date
