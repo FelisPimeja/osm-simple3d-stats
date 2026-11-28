@@ -75,6 +75,7 @@ function toRecord(f) {
     delete: p.delete,
     bbox: ring.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : null,
     hashtags: p.metadata?.hashtags ?? '',
+    mode: p.metadata?.['editor:mode'] ?? null,
     tags: Object.entries(p.tag_changes ?? {}).map(([k, v]) => ({ k, v })),
     reasons: (p.reasons ?? []).map((r) => r.name ?? String(r)),
     is_suspect: p.is_suspect,

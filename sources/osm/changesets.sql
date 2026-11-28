@@ -17,6 +17,8 @@ select
   (bbox[1] + bbox[3]) / 2 as lon,
   (bbox[2] + bbox[4]) / 2 as lat,
   hashtags,
+  -- editor:mode (since 2026-11): desktop / tablet / mobile, several joined by ';' when switched mid-session
+  case when via = 'josm' then 'JOSM' when mode is null then 'Не указан' else replace(mode, ';', ' + ') end as platform,
   coalesce(n.country, 'Не определена') as country,
   n.iso,
   -- Simple Indoor: the editor's "Indoor plans:" comment section or indoor keys; Simple 3D: building/roof shape keys.
