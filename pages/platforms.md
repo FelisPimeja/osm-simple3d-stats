@@ -19,15 +19,15 @@ from osm.changesets where day >= date '2026-11-23' and platform <> 'Не ука�
 group by all order by week
 ```
 
-<BarChart data={weekly} x=week y=changesets series=platform title="Чейнджсеты по неделям"/>
-<BarChart data={weekly} x=week y=users series=platform title="Пользователи по неделям"/>
+<BarChart data={weekly} x=week y=changesets series=platform title="Чейнджсеты по неделям" emptySet=pass emptyMessage="Пока нет чейнджсетов с тегом editor:mode"/>
+<BarChart data={weekly} x=week y=users series=platform title="Пользователи по неделям" emptySet=pass emptyMessage="Пока нет чейнджсетов с тегом editor:mode"/>
 
 ```sql by_kind
 select platform, kind, count(*) as changesets
 from osm.changesets where platform <> 'Не указан' group by all
 ```
 
-<BarChart data={by_kind} x=platform y=changesets series=kind title="3D / Indoor по платформам"/>
+<BarChart data={by_kind} x=platform y=changesets series=kind title="3D / Indoor по платформам" emptySet=pass emptyMessage="Пока нет чейнджсетов с тегом editor:mode"/>
 
 ```sql recent
 select created_at, "user", platform, kind, edits, comment,
