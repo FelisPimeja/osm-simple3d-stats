@@ -35,7 +35,7 @@ select created_at, "user", platform, kind, edits, comment,
 from osm.changesets where platform not in ('Не указан', 'JOSM') order by created_at desc limit 50
 ```
 
-<DataTable data={recent} search=true>
+<DataTable data={recent} search=true emptySet=pass emptyMessage="Пока нет чейнджсетов с тегом editor:mode">
   <Column id=created_at/><Column id=user/><Column id=platform/><Column id=kind/><Column id=edits/><Column id=comment/>
   <Column id=link contentType=link linkLabel="OSM"/>
 </DataTable>
